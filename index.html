@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>SubnetDiff · Bittensor snapshot comparison</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#14332f"/><path d="M7 9h5c4 0 4 14 8 14h5M7 23h5c4 0 4-14 8-14h5" fill="none" stroke="#adf0cf" stroke-width="3"/><circle cx="24" cy="9" r="2.5" fill="#fff"/></svg>SubnetDiff</div>
+  <span class="powered">Bittensor · Metagraph inspector</span>
+  <nav><button id="demo">Load demo</button><button id="open">Import snapshots</button><button id="save" class="primary">Export JSON ↓</button></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div><div class="kicker" id="source"></div><h1 id="heading"></h1></div>
+  <div id="blocks"></div>
+</section>
+<section id="stats" aria-label="Snapshot summary"></section>
+<section class="card" id="inspect">
+  <div class="sectiontitle"><h2>Slot changes</h2><small id="slotsummary"></small></div>
+  <div class="split">
+    <div><div id="grid" aria-label="Changed slots"></div><div class="foot" id="legend"></div></div>
+    <div id="detail" aria-live="polite"></div>
+  </div>
+</section>
+<section class="card data">
+  <div class="sectiontitle"><h2>Hotkey history</h2><small id="shown" aria-live="polite"></small>
+    <input id="search" type="search" placeholder="Find a hotkey or UID" aria-label="Find a hotkey or UID">
+    <select id="filter" aria-label="Filter hotkeys"><option value="all">All hotkeys</option><option value="members">Joined or left</option><option value="moved">Moved</option><option value="active">Active flag changed</option><option value="metrics">Metrics changed</option><option value="unchanged">Unchanged</option></select>
+  </div>
+  <div class="table"><table><thead><tr><th>Public hotkey</th><th>UID</th><th>Change</th><th>Active</th><th>Emission (α)</th><th>Δ emission (α)</th><th>Δ incentive</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="pager"><span class="foot">Deltas follow the same hotkey. A dash means no matched observation.</span><button id="prev">Previous</button><span id="pages"></span><button id="next">Next</button></div>
+</section>
+<footer>All processing runs in this tab. The active flag is a chain field, not a test of uptime. Emission values are snapshot readings and do not measure income between blocks.</footer>
+</main>
+<dialog id="dialog">
+<form id="load">
+  <div class="sectiontitle"><h2>Compare two snapshots</h2><button type="button" aria-label="Close" id="close">×</button></div>
+  <p>Choose two complete metagraph JSON files for the same subnet. Files stay on this device. Use public snapshots only.</p>
+  <label>Earlier block<input type="file" required id="before" accept=".json,application/json"></label>
+  <label>Later block<input type="file" required id="after" accept=".json,application/json"></label>
+  <label>Network for raw btcli files only<select id="chain"><option value="">Choose if using btcli</option><option>finney</option><option>test</option><option>local</option></select></label>
+  <p>Supports TAO.com metagraph responses, Bittensor v11 raw arrays and SubnetDiff snapshots. Raw CLI files lack network labels. Confirm both use the same chain and source.</p>
+  <div role="alert" id="error"></div><button type="submit" class="primary">Compare blocks →</button>
+</form>
+</dialog>
+<script src="diff.js"></script>
+<script src="demo.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
